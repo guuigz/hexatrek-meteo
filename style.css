@@ -1,0 +1,180 @@
+:root {
+  --fond: #f3f1ec;
+  --carte: #ffffff;
+  --texte: #1d2321;
+  --doux: #66706c;
+  --bord: #e2ded5;
+  --accent: #2f6b4f;
+  --accent-texte: #ffffff;
+  --chaud: #c2551f;
+  --froid: #3b6ea8;
+  --nuit: #eef1f6;
+  --erreur: #b3261e;
+  --rayon: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #121615;
+    --carte: #1c2220;
+    --texte: #e8ece9;
+    --doux: #98a39e;
+    --bord: #2c3431;
+    --accent: #5fb38a;
+    --accent-texte: #0d1a14;
+    --chaud: #f08a55;
+    --froid: #82b2ea;
+    --nuit: #18202a;
+    --erreur: #f2b8b5;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+main, .entete {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ---------- En-tête ---------- */
+.entete { padding-top: 24px; padding-bottom: 8px; }
+.entete h1 { margin: 0; font-size: 1.6rem; letter-spacing: -0.02em; }
+.entete h1 span { color: var(--accent); }
+.entete p { margin: 4px 0 0; color: var(--doux); }
+
+/* ---------- Formulaire ---------- */
+.saisie {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0;
+  padding: 16px;
+  background: var(--carte);
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon);
+}
+.saisie label { display: grid; gap: 4px; font-weight: 600; font-size: 0.9rem; }
+.saisie small { font-weight: 400; color: var(--doux); }
+.saisie input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 1rem; /* évite le zoom auto sur iOS */
+  color: var(--texte);
+  background: var(--fond);
+  border: 1px solid var(--bord);
+  border-radius: 10px;
+}
+.saisie input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.saisie button {
+  min-height: 48px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--accent-texte);
+  background: var(--accent);
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.erreur { margin: 0; color: var(--erreur); font-size: 0.9rem; }
+
+@media (min-width: 560px) {
+  .saisie { grid-template-columns: 1fr 1fr 1fr; align-items: end; }
+  .saisie button, .erreur { grid-column: 1 / -1; }
+}
+
+.resume { margin: 0 0 8px; color: var(--doux); font-size: 0.9rem; }
+
+/* ---------- Cartes jour ---------- */
+.jours { display: grid; gap: 10px; }
+
+.jour {
+  background: var(--carte);
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon);
+  overflow: hidden;
+}
+
+.jour summary {
+  display: grid;
+  grid-template-columns: auto 2.2rem 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+  list-style: none;
+}
+.jour summary::-webkit-details-marker { display: none; }
+
+.jour-date strong { display: block; font-size: 0.9rem; white-space: nowrap; }
+.jour-date small { color: var(--doux); }
+.jour-icone { font-size: 1.9rem; line-height: 1; text-align: center; }
+.jour-milieu { display: grid; min-width: 0; }
+.jour-km { font-weight: 600; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.jour-texte {
+  color: var(--doux);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.jour-temps { display: grid; text-align: right; font-variant-numeric: tabular-nums; }
+.t-jour { color: var(--chaud); font-weight: 700; font-size: 1.15rem; }
+.t-nuit { color: var(--froid); font-size: 0.9rem; }
+
+.jour[open] summary { border-bottom: 1px solid var(--bord); }
+
+.jour-detail { display: grid; gap: 8px; padding: 10px; }
+
+/* ---------- Périodes jour / nuit ---------- */
+.periode {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--fond);
+}
+.periode-nuit { background: var(--nuit); }
+.periode-icone { font-size: 2rem; line-height: 1.2; }
+.periode h3 { margin: 0; font-size: 0.95rem; }
+.periode h3 span { font-weight: 400; color: var(--doux); margin-left: 4px; }
+.periode-texte { margin: 2px 0 6px; }
+.periode-infos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.periode-infos span { font-weight: 400; color: var(--doux); font-size: 0.85rem; }
+.periode-lieu {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 4px 0;
+  font-size: 0.8rem;
+  color: var(--accent);
+  text-decoration: none;
+}
+.avertissement a { color: inherit; }
+
+.arrivee { margin: 4px 0 0; text-align: center; font-weight: 700; }
+.chargement { color: var(--doux); text-align: center; padding: 24px 0; }
+
+.avertissement {
+  margin: 24px 0 32px;
+  font-size: 0.8rem;
+  color: var(--doux);
+  text-align: center;
+}
