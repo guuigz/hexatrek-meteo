@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Carte · Hexatrek Météo</title>
+  <meta name="description" content="La trace de l’Hexatrek dessinée, avec ta position et tes prochains bivouacs.">
+  <meta name="theme-color" content="#FBEA5A" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="assets/fonts/caprasimo-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Icônes : trait arrondi de 2 px sur une grille de 24 px -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-soleil" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+      <symbol id="i-lune" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/></symbol>
+      <symbol id="i-soleil-nuage" viewBox="0 0 24 24"><path d="M8 2.5v1.5M2.5 8H4M4.1 4.1l1 1M11.9 4.1l-1 1"/><path d="M5.2 11.2A3.3 3.3 0 0 1 11 6.4"/><path d="M8.5 20h8.5a3.5 3.5 0 0 0 .4-7A5 5 0 0 0 8 13.4 3.3 3.3 0 0 0 8.5 20z"/></symbol>
+      <symbol id="i-lune-nuage" viewBox="0 0 24 24"><path d="M11 6.2A4.8 4.8 0 0 1 5.4 11 4.6 4.6 0 0 0 11 6.2z"/><path d="M8.5 20h8.5a3.5 3.5 0 0 0 .4-7A5 5 0 0 0 8 13.4 3.3 3.3 0 0 0 8.5 20z"/></symbol>
+      <symbol id="i-nuage" viewBox="0 0 24 24"><path d="M7 18.5h10a4 4 0 0 0 .5-8A6 6 0 0 0 6.2 11.6 3.5 3.5 0 0 0 7 18.5z"/></symbol>
+      <symbol id="i-brouillard" viewBox="0 0 24 24"><path d="M7 12h10a3.5 3.5 0 0 0 .4-7A5.5 5.5 0 0 0 6.6 7 2.6 2.6 0 0 0 7 12z"/><path d="M4 15.5h16M6 19h12"/></symbol>
+      <symbol id="i-bruine" viewBox="0 0 24 24"><path d="M7 14h10a4 4 0 0 0 .5-8A6 6 0 0 0 6.2 7.1 3.5 3.5 0 0 0 7 14z"/><path d="M8 18v.5M12 19v.5M16 18v.5M10 21.5v.5M14 21.5v.5"/></symbol>
+      <symbol id="i-pluie" viewBox="0 0 24 24"><path d="M7 14h10a4 4 0 0 0 .5-8A6 6 0 0 0 6.2 7.1 3.5 3.5 0 0 0 7 14z"/><path d="M8.5 17l-1.2 3M12.5 17l-1.2 3M16.5 17l-1.2 3"/></symbol>
+      <symbol id="i-averse" viewBox="0 0 24 24"><path d="M8 4.5v1M3.8 8.5h1M5 5.6l.7.7"/><path d="M8 14h9a3.8 3.8 0 0 0 .4-7.6A5.4 5.4 0 0 0 7.6 8 3 3 0 0 0 8 14z"/><path d="M9.5 17l-1.2 3M13.5 17l-1.2 3"/></symbol>
+      <symbol id="i-neige" viewBox="0 0 24 24"><path d="M7 14h10a4 4 0 0 0 .5-8A6 6 0 0 0 6.2 7.1 3.5 3.5 0 0 0 7 14z"/><path d="M8 17.5v3M6.5 19h3M16 17.5v3M14.5 19h3M12 19.5v2.5M10.8 20.75h2.4"/></symbol>
+      <symbol id="i-orage" viewBox="0 0 24 24"><path d="M7 14h10a4 4 0 0 0 .5-8A6 6 0 0 0 6.2 7.1 3.5 3.5 0 0 0 7 14z"/><path d="M12.5 14.5L10 18.5h4l-2.5 4"/></symbol>
+      <symbol id="i-verglas" viewBox="0 0 24 24"><path d="M7 13h10a4 4 0 0 0 .5-8A6 6 0 0 0 6.2 6.1 3.5 3.5 0 0 0 7 13z"/><path d="M12 15.5s-2 2.2-2 3.6a2 2 0 0 0 4 0c0-1.4-2-3.6-2-3.6z"/><path d="M5 22h14"/></symbol>
+      <symbol id="i-gel" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5"/></symbol>
+      <symbol id="i-vent" viewBox="0 0 24 24"><path d="M3 8.5h11a3 3 0 1 0-3-3M3 12.5h16a3 3 0 1 1-3 3M3 16.5h7"/></symbol>
+      <symbol id="i-goutte" viewBox="0 0 24 24"><path d="M12 3.5s6 6.3 6 10.5a6 6 0 0 1-12 0c0-4.2 6-10.5 6-10.5z"/></symbol>
+      <symbol id="i-montagne" viewBox="0 0 24 24"><path d="M2.5 19.5l6.5-11 4.2 6.6 2.8-3.9 5.5 8.3z"/></symbol>
+      <symbol id="i-carte" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol>
+      <symbol id="i-calendrier" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+      <symbol id="i-attente" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+      <symbol id="i-marque" viewBox="0 0 24 24"><path d="M2.5 19.5l6.5-11 4.2 6.6 2.8-3.9 5.5 8.3z"/><circle cx="17.5" cy="5.5" r="2"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="bandeau">
+    <header class="entete">
+      <div class="entete-haut">
+        <a class="marque" href="./">hexatrek météo<span>.</span></a>
+        <nav class="nav" aria-label="Pages du site">
+          <a href="./">Météo</a>
+          <a href="carte.html" aria-current="page">Carte</a>
+          <a href="comment.html">Comment ça marche</a>
+        </nav>
+      </div>
+      <h1>Le sentier, <span class="pointille">d’un trait</span>.</h1>
+      <p class="entete-lede">Tes prochains bivouacs sur la trace, et les 3 011 km d’un coup d’œil.</p>
+    </header>
+
+</div>
+  
+  <main class="carte-page">
+    <p id="sans-saisie" class="carte-vide" hidden>Indique ta position et ton rythme sur la <a class="lien" href="./">page Météo</a> : tes bivouacs apparaîtront ici.</p>
+  
+    <section id="bloc-zoom" class="carte-bloc" aria-labelledby="titre-zoom" hidden>
+      <div class="resultats-tete">
+        <h2 id="titre-zoom">Tes prochains bivouacs</h2>
+        <p id="resume-zoom" class="resume"></p>
+      </div>
+      <p id="erreur-carte" class="erreur" role="alert" hidden>La météo n’a pas pu être chargée. La trace reste visible ; réessaie plus tard.</p>
+      <div id="zoom" class="carte-scene carte-zoom"></div>
+      <div id="glose" class="glose" aria-live="polite"></div>
+      <h3 class="vh">Liste des bivouacs</h3>
+      <ol id="liste-bivouacs" class="bivouacs"></ol>
+    </section>
+  
+    <section class="carte-bloc" aria-labelledby="titre-ensemble">
+      <div class="resultats-tete">
+        <h2 id="titre-ensemble">Toute la trace</h2>
+        <p class="resume">3 011 km, de Wissembourg à Hendaye.</p>
+      </div>
+      <div id="ensemble" class="carte-scene carte-ensemble"></div>
+    </section>
+  </main>
+  
+  <footer class="pied">
+    <dl class="pied-entrees">
+      <div class="entree">
+        <dt><span class="vedette">jour</span> <span class="prononce">8 h → 18 h</span></dt>
+        <dd>Le temps pendant la marche, au km de départ. Température maximale.</dd>
+      </div>
+      <div class="entree">
+        <dt><span class="vedette">nuit</span> <span class="prononce">20 h → 7 h</span></dt>
+        <dd>Le temps au bivouac, au km d’arrivée. Température minimale.</dd>
+      </div>
+    </dl>
+    <p>Températures corrigées selon l’altitude du sentier. Prévisions sur environ deux semaines.</p>
+    <p class="pied-fin">Météo : <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0). Site non officiel.</p>
+  </footer>
+
+  <script src="js/trace.js"></script>
+  <script src="js/trace-acces.js"></script>
+  <script src="js/etapes.js"></script>
+  <script src="js/meteo-codes.js"></script>
+  <script src="js/meteo-openmeteo.js"></script>
+  <script src="js/carte.js"></script>
+</body>
+</html>

@@ -6,6 +6,8 @@ selon la date de départ, le kilomètre actuel et le rythme en km/jour.
 - **Jour** : prévision de 8 h à 18 h au km de départ de la journée.
 - **Nuit** : prévision de 20 h à 7 h au km d'arrivée (bivouac).
 
+Trois pages : `index.html` (météo jour par jour), `carte.html` (la trace dessinée en SVG avec tes prochains bivouacs) et `comment.html` (comment ça marche).
+
 Site statique (HTML, CSS, JavaScript), sans dépendance. Météo : [Open-Meteo](https://open-meteo.com/) (CC BY 4.0).
 
 ## Régénérer la trace

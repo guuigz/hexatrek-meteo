@@ -1,180 +1,648 @@
+/* Caprasimo (titres) et Lexend (texte), auto-hébergées. */
+@font-face {
+  font-family: "Caprasimo";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/caprasimo-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Caprasimo";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/caprasimo-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Lexend est variable : un fichier par sous-ensemble sert toutes les graisses. */
+@font-face {
+  font-family: "Lexend";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("assets/fonts/lexend-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Lexend";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("assets/fonts/lexend-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
-  --fond: #f3f1ec;
-  --carte: #ffffff;
-  --texte: #1d2321;
-  --doux: #66706c;
-  --bord: #e2ded5;
-  --accent: #2f6b4f;
-  --accent-texte: #ffffff;
-  --chaud: #c2551f;
-  --froid: #3b6ea8;
-  --nuit: #eef1f6;
-  --erreur: #b3261e;
-  --rayon: 14px;
+  color-scheme: light;
+  /* Jaune soleil, encre, papier. Bleu pour la nuit et ce qui se touche, rouge pour le danger. */
+  --soleil: #fbea5a;
+  --soleil-pale: #fdf6c4;
+  --papier: #fefefe;
+  --carte: #fefefe;
+  --encre: #161616;
+  --encre-2: #4a4843;
+  --filet: #e6e3da;
+  --bleu: #1c55c4;
+  --bleu-texte: #1c55c4;
+  --bleu-pale: #e3ebfb;
+  --rouge: #d12a22;
+  --sur-bleu: #fefefe;
+  --sur-bleu-2: #dbe5fa;
+  --bouton: #161616;
+  --sur-bouton: #fefefe;
+  --focus: #1c55c4;
+  --trait: 2px;
+  --affiche: "Caprasimo", "Cooper Black", Georgia, serif;
+  --texte: "Lexend", system-ui, sans-serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ombre-levee: 0 8px 18px -8px rgba(22, 22, 22, 0.55);
 }
 
 @media (prefers-color-scheme: dark) {
+  /* Thème tente : encre partout, le jaune devient l'accent. */
   :root {
-    --fond: #121615;
-    --carte: #1c2220;
-    --texte: #e8ece9;
-    --doux: #98a39e;
-    --bord: #2c3431;
-    --accent: #5fb38a;
-    --accent-texte: #0d1a14;
-    --chaud: #f08a55;
-    --froid: #82b2ea;
-    --nuit: #18202a;
-    --erreur: #f2b8b5;
+    color-scheme: dark;
+    --soleil: #161616;
+    --soleil-pale: #2a2714;
+    --papier: #161616;
+    --carte: #201f1c;
+    --encre: #f3f1ea;
+    --encre-2: #bdbab1;
+    --filet: #3a3935;
+    --bleu: #1d4291;
+    --bleu-texte: #9cbcf5;
+    --bleu-pale: #1b2438;
+    --rouge: #e0473f;
+    --sur-bleu: #fefefe;
+    --sur-bleu-2: #d4def5;
+    --bouton: #fbea5a;
+    --sur-bouton: #161616;
+    --focus: #fbea5a;
+    --ombre-levee: 0 8px 18px -8px rgba(0, 0, 0, 0.8);
   }
 }
 
-* { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--encre) var(--papier);
+}
 
 body {
   margin: 0;
-  background: var(--fond);
-  color: var(--texte);
-  font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--papier);
+  color: var(--encre);
+  font: 400 1rem/1.5 var(--texte);
+  font-variant-numeric: tabular-nums;
+  text-rendering: optimizeLegibility;
 }
 
-main, .entete {
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 0 16px;
+::selection { background: var(--soleil-pale); color: var(--encre); }
+@media (prefers-color-scheme: dark) {
+  ::selection { background: #fbea5a; color: #161616; }
 }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 2px; }
+h1, h2, h3 { margin: 0; font-family: var(--affiche); font-weight: 400; line-height: 1.05; letter-spacing: -0.01em; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
 
-/* ---------- En-tête ---------- */
-.entete { padding-top: 24px; padding-bottom: 8px; }
-.entete h1 { margin: 0; font-size: 1.6rem; letter-spacing: -0.02em; }
-.entete h1 span { color: var(--accent); }
-.entete p { margin: 4px 0 0; color: var(--doux); }
-
-/* ---------- Formulaire ---------- */
-.saisie {
-  display: grid;
-  gap: 12px;
-  margin: 16px 0;
-  padding: 16px;
-  background: var(--carte);
-  border: 1px solid var(--bord);
-  border-radius: var(--rayon);
+.ico {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
-.saisie label { display: grid; gap: 4px; font-weight: 600; font-size: 0.9rem; }
-.saisie small { font-weight: 400; color: var(--doux); }
-.saisie input {
-  width: 100%;
-  min-height: 44px;
-  padding: 8px 12px;
-  font: inherit;
-  font-size: 1rem; /* évite le zoom auto sur iOS */
-  color: var(--texte);
-  background: var(--fond);
-  border: 1px solid var(--bord);
-  border-radius: 10px;
-}
-.saisie input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-.saisie button {
-  min-height: 48px;
-  font: inherit;
-  font-weight: 700;
-  color: var(--accent-texte);
-  background: var(--accent);
-  border: 0;
-  border-radius: 10px;
-  cursor: pointer;
-}
-.erreur { margin: 0; color: var(--erreur); font-size: 0.9rem; }
-
-@media (min-width: 560px) {
-  .saisie { grid-template-columns: 1fr 1fr 1fr; align-items: end; }
-  .saisie button, .erreur { grid-column: 1 / -1; }
-}
-
-.resume { margin: 0 0 8px; color: var(--doux); font-size: 0.9rem; }
-
-/* ---------- Cartes jour ---------- */
-.jours { display: grid; gap: 10px; }
-
-.jour {
-  background: var(--carte);
-  border: 1px solid var(--bord);
-  border-radius: var(--rayon);
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
-}
-
-.jour summary {
-  display: grid;
-  grid-template-columns: auto 2.2rem 1fr auto;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 14px;
-  cursor: pointer;
-  list-style: none;
-}
-.jour summary::-webkit-details-marker { display: none; }
-
-.jour-date strong { display: block; font-size: 0.9rem; white-space: nowrap; }
-.jour-date small { color: var(--doux); }
-.jour-icone { font-size: 1.9rem; line-height: 1; text-align: center; }
-.jour-milieu { display: grid; min-width: 0; }
-.jour-km { font-weight: 600; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
-.jour-texte {
-  color: var(--doux);
-  font-size: 0.85rem;
+  clip-path: inset(50%);
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
-.jour-temps { display: grid; text-align: right; font-variant-numeric: tabular-nums; }
-.t-jour { color: var(--chaud); font-weight: 700; font-size: 1.15rem; }
-.t-nuit { color: var(--froid); font-size: 0.9rem; }
 
-.jour[open] summary { border-bottom: 1px solid var(--bord); }
-
-.jour-detail { display: grid; gap: 8px; padding: 10px; }
-
-/* ---------- Périodes jour / nuit ---------- */
-.periode {
-  display: grid;
-  grid-template-columns: 2.6rem 1fr;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: var(--fond);
+/* Pointillé bleu : la marque de ce qui se touche (et de l'idée clé du titre). */
+.pointille, .lien {
+  background: radial-gradient(circle, var(--bleu-texte) 40%, transparent 46%) 0 100% / 0.32em 0.16em repeat-x;
+  padding-bottom: 0.2em;
 }
-.periode-nuit { background: var(--nuit); }
-.periode-icone { font-size: 2rem; line-height: 1.2; }
-.periode h3 { margin: 0; font-size: 0.95rem; }
-.periode h3 span { font-weight: 400; color: var(--doux); margin-left: 4px; }
-.periode-texte { margin: 2px 0 6px; }
-.periode-infos {
+
+/* ---------- Bandeau jaune ---------- */
+.bandeau {
+  background: var(--soleil);
+  border-bottom: 3px solid var(--encre);
+  padding: 0 16px 24px;
+}
+.entete, .saisie, main { max-width: 600px; margin-inline: auto; }
+
+.entete { padding: 20px 0 20px; }
+.entete-haut {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 14px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 20px;
 }
-.periode-infos span { font-weight: 400; color: var(--doux); font-size: 0.85rem; }
-.periode-lieu {
-  display: inline-block;
-  margin-top: 6px;
-  padding: 4px 0;
-  font-size: 0.8rem;
-  color: var(--accent);
+.marque { text-decoration: none; }
+.nav { display: flex; gap: 18px; font-size: 0.9375rem; font-weight: 500; overflow-x: auto; scrollbar-width: none; }
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
+  text-decoration: underline 2px transparent;
+  text-underline-offset: 0.35em;
+  transition: text-decoration-color 0.25s var(--ease), text-underline-offset 0.35s var(--ease);
+}
+.nav a:hover, .nav a[aria-current="page"] { text-decoration-color: currentColor; text-underline-offset: 0.22em; }
+.nav a[aria-current="page"] { font-weight: 600; }
+@media (prefers-color-scheme: dark) {
+  .nav a:hover, .nav a[aria-current="page"] { text-decoration-color: #fbea5a; }
+}
+@media (max-width: 559px) {
+  .nav { width: 100%; }
+}
+.entete-lede { margin-top: 12px; max-width: 36ch; font-size: 1.0625rem; }
+.marque {
+  font-family: var(--affiche);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.marque span { color: var(--rouge); }
+.entete h1 {
+  margin-top: 22px;
+  font-size: clamp(2rem, 9vw, 2.75rem);
+  letter-spacing: -0.02em;
+}
+.entete h1 .pointille { white-space: nowrap; background-size: 0.2em 0.09em; padding-bottom: 0.08em; }
+
+/* ---------- Fiche de saisie ---------- */
+.saisie {
+  background: var(--carte);
+  border: var(--trait) solid var(--encre);
+  border-radius: 0.7rem;
+  padding: 16px;
+}
+.saisie-champs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 10px;
+}
+.champ { display: grid; gap: 6px; min-width: 0; }
+.champ span { font-size: 0.875rem; font-weight: 600; }
+.champ input {
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: var(--encre);
+  background: var(--carte);
+  border: var(--trait) solid var(--encre);
+  border-radius: 0.5rem;
+  caret-color: var(--bleu-texte);
+  transition: box-shadow 0.2s var(--ease), background-color 0.2s;
+}
+.champ input:hover { background: var(--soleil-pale); }
+.champ input:focus { outline: none; box-shadow: 0 0 0 3px var(--focus); }
+.champ input[aria-invalid="true"] { border-color: var(--rouge); box-shadow: 0 0 0 1px var(--rouge); }
+
+.champ-date { grid-column: 1 / -1; position: relative; }
+.champ-date input { padding-right: 44px; }
+/* Icône de calendrier dessinée par-dessus le sélecteur natif, rendu invisible mais cliquable. */
+.champ-date input::-webkit-calendar-picker-indicator {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 48px;
+  height: 50px;
+  opacity: 0;
+  cursor: pointer;
+}
+.champ-date .ico {
+  position: absolute;
+  right: 14px;
+  bottom: 15px;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}
+
+.saisie-aide { margin-top: 10px; font-size: 0.875rem; color: var(--encre-2); }
+.erreur {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: var(--trait) solid var(--rouge);
+  border-radius: 0.5rem;
+  color: var(--rouge);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 22px;
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--sur-bouton);
+  background: var(--bouton);
+  border: 0;
+  border-radius: 0.7rem;
+  cursor: pointer;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.bouton:hover { transform: translateY(-2px); box-shadow: var(--ombre-levee); }
+.bouton:active { transform: none; box-shadow: none; }
+.bouton:disabled { cursor: progress; transform: none; box-shadow: none; opacity: 0.75; }
+.saisie .bouton { width: 100%; margin-top: 14px; }
+.bouton-petit { min-height: 44px; padding: 0 16px; font-size: 0.9375rem; }
+.bouton-secondaire { background: var(--soleil-pale); color: var(--encre); border: var(--trait) solid var(--encre); }
+
+/* ---------- Résultats ---------- */
+main { max-width: 632px; padding: 0 16px; }
+.resultats { margin-top: 36px; }
+.resultats-tete { margin-bottom: 16px; }
+.resultats-tete h2 { font-size: 1.75rem; }
+.resume { margin-top: 6px; color: var(--encre-2); font-size: 0.9375rem; }
+
+.jours { display: grid; gap: 14px; }
+
+/* ---------- Entrée jour (une entrée de dictionnaire) ---------- */
+.jour {
+  background: var(--carte);
+  border: var(--trait) solid var(--encre);
+  border-radius: 0.7rem;
+  overflow: hidden;
+}
+.jour summary {
+  display: grid;
+  grid-template-columns: 48px 1fr auto 32px;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 12px;
+  cursor: pointer;
+  list-style: none;
+  transition: background-color 0.2s;
+}
+.jour summary::-webkit-details-marker { display: none; }
+.jour summary:hover { background: var(--soleil-pale); }
+.jour summary:focus-visible { outline-offset: -4px; }
+
+.jour-pastille {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--soleil);
+  border: var(--trait) solid var(--encre);
+  color: #161616;
+}
+@media (prefers-color-scheme: dark) {
+  .bandeau { border-bottom-color: #fbea5a; }
+  .jour-pastille { background: transparent; border-color: #fbea5a; color: #fbea5a; }
+  .jour .periode-jour { background: var(--carte); }
+  .periode-jour .vedette, .periode-jour .ico-periode { color: #fbea5a; }
+}
+.ico-jour { width: 28px; height: 28px; stroke-width: 1.75; }
+
+.jour-milieu { display: grid; gap: 2px; min-width: 0; }
+.jour-date { font-family: var(--affiche); font-weight: 400; font-size: clamp(1.125rem, 4.9vw, 1.3125rem); line-height: 1.1; }
+.jour-km { font-size: 0.875rem; color: var(--encre-2); letter-spacing: 0.01em; }
+.jour-km::before, .jour-km::after { content: "/"; }
+.jour-texte { font-size: 0.9375rem; font-weight: 500; line-height: 1.3; text-wrap: balance; }
+
+/* Étiquettes cerclées d'encre, comme les mots de la scène d'Otterly. */
+.jour-puces { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.puce {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px 3px 6px;
+  border: var(--trait) solid var(--encre);
+  border-radius: 0.35rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.puce .ico { width: 14px; height: 14px; }
+.puce-moyen { background: var(--soleil-pale); color: var(--encre); }
+.puce-fort { background: var(--rouge); border-color: var(--rouge); color: #fefefe; }
+
+.jour-temps { display: grid; justify-items: end; gap: 2px; }
+.t-max, .t-min, .periode-temp { font-variant-numeric: proportional-nums; }
+.t-max { font-family: var(--affiche); font-size: 2rem; line-height: 1; }
+.t-min { display: inline-flex; align-items: center; gap: 3px; font-size: 0.9375rem; font-weight: 700; color: var(--bleu-texte); }
+.t-min .ico { width: 14px; height: 14px; }
+
+.jour-chevron {
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  border: var(--trait) solid var(--encre);
+  border-radius: 50%;
+  transition: transform 0.45s var(--ease), background-color 0.2s, color 0.2s;
+}
+.jour[open] .jour-chevron { transform: rotate(180deg); background: var(--encre); color: var(--papier); }
+
+.jour-attente .jour-pastille { background: transparent; border-style: dashed; }
+.jour-attente .t-max { color: var(--encre-2); }
+
+/* Geste signature : l'entrée se déplie comme une glose, jour sur jaune pâle, nuit sur bleu. */
+.jour-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  padding: 0;
+  border-top: var(--trait) solid var(--encre);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root { interpolate-size: allow-keywords; }
+  .jour::details-content { height: 0; overflow: clip; transition: height 0.5s var(--ease), content-visibility 0.5s allow-discrete; }
+  .jour[open]::details-content { height: auto; }
+  .jour[open] .periode { animation: deplier 0.5s var(--ease) both; }
+  .jour[open] .periode-nuit { animation-delay: 0.07s; }
+}
+@keyframes deplier {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0); }
+}
+
+.periode {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 14px 12px;
+  background: var(--soleil-pale);
+  min-width: 0;
+}
+/* Deux moitiés carrées qui se touchent, séparées par un filet d'encre. */
+.periode-nuit { background: var(--bleu); color: var(--sur-bleu); border-left: var(--trait) solid var(--encre); }
+.periode h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.vedette { font-family: var(--affiche); font-weight: 400; font-size: 1.5rem; line-height: 1; }
+.prononce { font-family: var(--texte); font-size: 0.8125rem; color: var(--encre-2); letter-spacing: 0.01em; }
+.prononce::before, .prononce::after { content: "/"; }
+.periode-nuit .prononce, .periode-nuit .periode-infos, .periode-nuit .periode-temp small { color: var(--sur-bleu-2); }
+.periode-meteo { display: flex; align-items: center; gap: 8px; margin-top: 2px; }
+.ico-periode { width: 34px; height: 34px; stroke-width: 1.75; }
+.periode-temp { font-family: var(--affiche); font-size: 1.875rem; line-height: 1; }
+.periode-temp small { margin-left: 4px; font-family: var(--texte); font-size: 0.8125rem; font-weight: 500; color: var(--encre-2); }
+.periode-texte { font-size: 0.9375rem; font-weight: 600; line-height: 1.3; }
+.periode-infos { display: grid; gap: 4px; margin: 2px 0 0; padding: 0; list-style: none; font-size: 0.875rem; color: var(--encre-2); }
+.periode-infos li { display: flex; align-items: center; gap: 6px; }
+.periode-infos .ico { width: 15px; height: 15px; }
+.periode-infos span { color: inherit; font-weight: 500; }
+.periode-jour .periode-infos span { color: var(--encre); }
+.periode-nuit .periode-infos span { color: var(--sur-bleu); }
+
+.lien {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  justify-self: start;
+  margin-top: 4px;
+  min-height: 44px;
+  font-size: 0.875rem;
+  font-weight: 600;
   text-decoration: none;
 }
-.avertissement a { color: inherit; }
+.lien .ico { width: 15px; height: 15px; transition: transform 0.3s var(--ease); }
+.lien:hover .ico { transform: translate(2px, -2px); }
+.periode-nuit .lien { background-image: radial-gradient(circle, #fbea5a 40%, transparent 46%); }
 
-.arrivee { margin: 4px 0 0; text-align: center; font-weight: 700; }
-.chargement { color: var(--doux); text-align: center; padding: 24px 0; }
-
-.avertissement {
-  margin: 24px 0 32px;
-  font-size: 0.8rem;
-  color: var(--doux);
-  text-align: center;
+.arrivee {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 12px;
+  border-top: var(--trait) solid var(--encre);
+  background: var(--encre);
+  color: var(--papier);
+  font-weight: 600;
 }
+
+/* ---------- États ---------- */
+.jour-fantome {
+  display: grid;
+  grid-template-columns: 48px 1fr 44px;
+  gap: 12px;
+  align-items: center;
+  height: 92px;
+  padding: 0 12px;
+  border-style: dashed;
+}
+.jour-fantome span { height: 14px; border-radius: 0.35rem; background: var(--filet); }
+.jour-fantome span:first-child { height: 48px; border-radius: 50%; }
+.jour-fantome span:last-child { height: 28px; }
+@media (prefers-reduced-motion: no-preference) {
+  .jour-fantome span { animation: respire 1.4s ease-in-out infinite alternate; }
+}
+@keyframes respire { to { opacity: 0.4; } }
+
+.etat-erreur {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px 20px;
+  text-align: center;
+  border: var(--trait) solid var(--encre);
+  border-radius: 0.7rem;
+}
+.etat-erreur p { max-width: 34ch; color: var(--encre-2); }
+.etat-erreur strong { color: var(--encre); display: block; }
+.ico-etat { width: 40px; height: 40px; stroke-width: 1.5; }
+
+/* ---------- Page carte ---------- */
+.carte-bloc { margin-top: 36px; }
+.carte-vide { margin-top: 32px; padding: 16px; border: var(--trait) dashed var(--encre); border-radius: 0.7rem; }
+.carte-bloc .erreur { margin: 0 0 12px; }
+.carte-scene {
+  position: relative;
+  width: 100%;
+  background: var(--carte);
+  border: var(--trait) solid var(--encre);
+  border-radius: 0.7rem;
+  overflow: hidden;
+}
+.carte-scene > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.trace, .trace-portion, .rappel { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.trace { stroke: var(--encre); stroke-width: 2; }
+.carte-zoom .trace { stroke: var(--encre-2); stroke-width: 1.5; stroke-dasharray: 2 5; }
+.trace-portion { stroke: var(--bleu-texte); stroke-width: 5; }
+.rappel { stroke: var(--encre); stroke-width: 2; }
+.repere { fill: var(--encre); stroke: var(--carte); stroke-width: 2; vector-effect: non-scaling-stroke; }
+
+/* Étiquettes cerclées d’encre posées sur la trace. */
+.tag {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0.4em 0.55em;
+  font: 600 0.875rem/1 var(--texte);
+  color: var(--encre);
+  background: var(--carte);
+  border: var(--trait) solid var(--encre);
+  border-radius: 0.35rem;
+  white-space: nowrap;
+}
+.tag small { margin-left: 2px; font-size: 0.8125rem; font-weight: 500; }
+.tag .ico { width: 15px; height: 15px; }
+.tag-ici { background: #fbea5a; color: #161616; border-color: #161616; }
+.tag-bivouac {
+  min-height: 34px;
+  cursor: pointer;
+  transition: transform 0.35s var(--ease), background-color 0.2s, color 0.2s;
+}
+.tag-bivouac b { font-family: var(--affiche); font-weight: 400; font-size: 0.9375rem; }
+.tag-temp { color: var(--bleu-texte); }
+.tag-bivouac:hover { transform: translate(-50%, -50%) translateY(-3px) rotate(-1.5deg); }
+.tag-bivouac[aria-pressed="true"] { background: var(--encre); color: var(--papier); z-index: 3; }
+.tag-bivouac[aria-pressed="true"] .tag-temp { color: inherit; }
+.chargement .tag-bivouac { border-style: dashed; }
+@media (prefers-reduced-motion: no-preference) {
+  .trace-portion { animation: tracer 1.2s var(--ease) backwards; }
+  .tag { animation: poser 0.5s var(--ease) backwards; animation-delay: calc(0.5s + var(--i, 0) * 0.06s); }
+}
+/* --long : longueur affichée du trait, en px (posée par js/carte.js). */
+@keyframes tracer {
+  from { stroke-dasharray: var(--long); stroke-dashoffset: var(--long); }
+  to { stroke-dasharray: var(--long); stroke-dashoffset: 0; }
+}
+@keyframes poser { from { opacity: 0; transform: translate(-50%, -30%) scale(0.85); } }
+
+.glose {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 14px 16px;
+  background: var(--soleil-pale);
+  border-radius: 0.5rem;
+}
+@media (prefers-color-scheme: dark) {
+  .glose { background: var(--carte); box-shadow: inset 0 0 0 2px #fbea5a; }
+}
+.glose-tete { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin-bottom: 2px; }
+.glose-ligne { display: flex; align-items: center; gap: 8px; font-size: 0.9375rem; }
+.glose-ligne .ico { width: 22px; height: 22px; stroke-width: 1.75; }
+.glose-ligne b { font-family: var(--affiche); font-weight: 400; font-size: 1.25rem; }
+.glose-nuit .ico, .glose-nuit b { color: var(--bleu-texte); }
+.glose .jour-puces { margin-top: 2px; }
+
+.bivouacs { margin: 16px 0 0; padding: 0; list-style: none; font-size: 0.9375rem; }
+.bivouacs li { padding: 10px 0; border-top: 1.5px dashed var(--filet); }
+.bivouacs b { margin-right: 6px; font-family: var(--affiche); font-weight: 400; }
+.bivouacs span { display: block; color: var(--encre-2); }
+
+/* ---------- Page « comment ça marche » : entrées de dictionnaire sur bleu ---------- */
+main.comment-page { max-width: none; margin-top: 0; padding: 40px 16px 48px; background: var(--bleu); color: var(--sur-bleu); }
+.comment-page > * { max-width: 600px; margin-inline: auto; }
+.comment-page + .pied { margin-top: 0; }
+.comment-page ::selection { background: #fbea5a; color: #161616; }
+.entrees { display: grid; gap: 28px; margin-block: 0; }
+.entrees .entree { border-top: var(--trait) solid rgba(254, 254, 254, 0.9); padding-top: 14px; }
+.entrees dt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.entrees .vedette { font-size: 2.125rem; }
+.entrees .prononce { font-size: 0.9375rem; color: var(--sur-bleu-2); }
+.entrees i { font-size: 0.875rem; color: var(--sur-bleu-2); }
+.entrees dd { margin: 8px 0 0; font-size: 1.0625rem; line-height: 1.6; max-width: 62ch; }
+.entrees em { font-style: normal; font-weight: 600; color: #fbea5a; }
+.comment-suite { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 40px; }
+.comment-suite .bouton { text-decoration: none; }
+.comment-page .lien { color: inherit; background-image: radial-gradient(circle, #fbea5a 40%, transparent 46%); font-size: 1rem; }
+@media (prefers-color-scheme: light) {
+  .comment-page .bouton { background: #fbea5a; color: #161616; }
+}
+
+/* ---------- Pied : deux entrées de dictionnaire sur encre ---------- */
+.pied {
+  margin-top: 48px;
+  padding: 36px 16px 40px;
+  background: #161616;
+  color: #e9e7e0;
+  font-size: 0.9375rem;
+}
+@media (prefers-color-scheme: dark) {
+  .pied { background: #0d0d0d; border-top: var(--trait) solid var(--filet); }
+}
+.pied > * { max-width: 600px; margin-inline: auto; }
+/* Place pour la barre basse sur la page météo. */
+body:has(.barre) .pied { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+.pied-entrees { display: grid; gap: 20px; margin-top: 0; margin-bottom: 24px; }
+.pied .entree { border-top: var(--trait) solid rgba(254, 254, 254, 0.85); padding-top: 12px; }
+.pied .entree dt { display: flex; align-items: baseline; gap: 10px; }
+.pied .vedette { font-size: 1.75rem; color: #fefefe; }
+.pied .prononce { font-size: 0.875rem; color: #bdbab1; }
+.pied .entree dd { margin: 6px 0 0; line-height: 1.5; }
+.pied p { color: #cfccc3; }
+.pied-fin { margin-top: 16px; padding-top: 14px; border-top: 1px solid #3a3935; font-size: 0.8125rem; }
+.pied a { color: #fefefe; text-decoration: none; background: radial-gradient(circle, #fbea5a 40%, transparent 46%) 0 100% / 0.32em 0.16em repeat-x; padding-bottom: 0.2em; }
+.pied a:hover { color: #fbea5a; }
+.pied ::selection { background: #fbea5a; color: #161616; }
+
+/* ---------- Barre basse, atteignable au pouce ---------- */
+.barre {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(600px, 100%);
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  background: #161616;
+  color: #fefefe;
+  border-radius: 0.9rem 0.9rem 0 0;
+  box-shadow: 0 -8px 24px -10px rgba(22, 22, 22, 0.5);
+  transform: translate(-50%, 110%);
+  transition: transform 0.45s var(--ease);
+}
+@media (prefers-color-scheme: dark) {
+  .barre { background: #2a2925; }
+}
+.barre-visible { transform: translate(-50%, 0); }
+.barre-texte { flex: 1; min-width: 0; display: grid; line-height: 1.3; }
+.barre-texte span { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.barre-texte small { font-size: 0.8125rem; color: #cfccc3; }
+.barre .bouton { background: #fbea5a; color: #161616; }
+.barre .bouton:focus-visible { outline-color: #fbea5a; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Très petits écrans : jour et nuit s'empilent. */
+@media (max-width: 359px) {
+  .jour-detail { grid-template-columns: 1fr; }
+  .periode-nuit { border-left: 0; border-top: var(--trait) solid var(--encre); }
+  .jour summary { grid-template-columns: 40px 1fr auto 28px; gap: 10px; }
+  .jour-pastille { width: 40px; height: 40px; }
+  .jour-chevron { width: 28px; height: 28px; padding: 4px; }
+}
+
+@media (min-width: 560px) {
+  .bandeau { padding-bottom: 32px; }
+  .entete { padding: 28px 0 28px; }
+  .saisie-champs { grid-template-columns: 1.6fr 1fr 1fr; }
+  .champ-date { grid-column: auto; }
+  .champ-date input { padding-right: 40px; }
+  .pied-entrees { grid-template-columns: 1fr 1fr; gap: 24px; }
+}
+.carte-vide .lien { display: inline; min-height: 0; font-size: inherit; }

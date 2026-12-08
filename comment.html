@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Comment ça marche · Hexatrek Météo</title>
+  <meta name="description" content="Comment Hexatrek Météo calcule tes étapes et la météo de chaque jour et de chaque nuit.">
+  <meta name="theme-color" content="#FBEA5A" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="assets/fonts/caprasimo-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="bandeau">
+    <header class="entete">
+      <div class="entete-haut">
+        <a class="marque" href="./">hexatrek météo<span>.</span></a>
+        <nav class="nav" aria-label="Pages du site">
+          <a href="./">Météo</a>
+          <a href="carte.html">Carte</a>
+          <a href="comment.html" aria-current="page">Comment ça marche</a>
+        </nav>
+      </div>
+      <h1>Comment <span class="pointille">ça marche</span>.</h1>
+      <p class="entete-lede">Huit mots pour comprendre d’où vient ta météo, et jusqu’où lui faire confiance.</p>
+    </header>
+
+</div>
+  
+  <main class="comment-page">
+    <dl class="entrees">
+      <div class="entree">
+        <dt><span class="vedette">étape</span> <span class="prononce">km de départ → km d’arrivée</span> <i>n.f.</i></dt>
+        <dd>Le bout de sentier d’une journée. Tu donnes ta date, ton km et ton rythme ; chaque jour, tu repars du km où tu as dormi et tu avances de ton rythme en km. Le calcul s’arrête à Hendaye.</dd>
+      </div>
+      <div class="entree">
+        <dt><span class="vedette">jour</span> <span class="prononce">8 h → 18 h</span> <i>n.m.</i></dt>
+        <dd>Le temps pendant la marche, au <em>km de départ</em> de l’étape. On garde la température <em>maximale</em> et le temps le plus marquant de la journée.</dd>
+      </div>
+      <div class="entree">
+        <dt><span class="vedette">nuit</span> <span class="prononce">20 h → 7 h</span> <i>n.f.</i></dt>
+        <dd>Le temps au bivouac, au <em>km d’arrivée</em>, jusqu’au lendemain matin. On garde la température <em>minimale</em> : celle qui compte pour le sac de couchage.</dd>
+      </div>
+      <div class="entree">
+        <dt><span class="vedette">altitude</span> <span class="prononce">m</span> <i>n.f.</i></dt>
+        <dd>Chaque point de la trace connaît son altitude. Elle est envoyée à Open-Meteo, qui corrige la température pour le sentier lui-même, pas pour la vallée d’à côté.</dd>
+      </div>
+      <div class="entree">
+        <dt><span class="vedette">prévision</span> <span class="prononce">jusqu’à J+14</span> <i>n.f.</i></dt>
+        <dd>Le site montre tes 10 prochains jours. Les premiers sont les plus fiables ; au-delà d’une semaine, lis-les comme une tendance. Au-delà de la limite d’Open-Meteo, le jour indique <em>pas encore prévu</em>.</dd>
+      </div>
+      <div class="entree">
+        <dt><span class="vedette">alerte</span> <span class="prononce">orage, neige, verglas, gel, vent</span> <i>n.f.</i></dt>
+        <dd>Une étiquette apparaît sur les jours à surveiller : orage, neige, verglas, nuit à −5° ou moins, vent de 50 km/h ou plus. Deux au maximum par jour.</dd>
+      </div>
+      <div class="entree">
+        <dt><span class="vedette">trace</span> <span class="prononce">3 011 km</span> <i>n.f.</i></dt>
+        <dd>Le tracé vient du GPX de l’Hexatrek, ramené à un point par kilomètre, de Wissembourg (km 0) à Hendaye. Ton km se lit donc comme une borne du sentier.</dd>
+      </div>
+      <div class="entree">
+        <dt><span class="vedette">limites</span> <span class="prononce">à lire avant de partir</span> <i>n.f.pl.</i></dt>
+        <dd>Site non officiel. Une prévision n’est pas une alerte : en montagne, vérifie aussi le bulletin de Météo-France et les conditions sur place.</dd>
+      </div>
+    </dl>
+    <p class="comment-suite"><a class="bouton" href="./">Voir ma météo</a> <a class="lien" href="carte.html">Voir la carte</a></p>
+  </main>
+  
+  <footer class="pied">
+    <p>Températures corrigées selon l’altitude du sentier. Prévisions sur environ deux semaines.</p>
+    <p class="pied-fin">Météo : <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0). Site non officiel.</p>
+  </footer>
+
+</body>
+</html>

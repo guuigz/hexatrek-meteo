@@ -1,0 +1,513 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T12:00:00Z",
+  "title": "Design System: Hexatrek Météo",
+  "extensions": {
+    "colorMeta": {
+      "soleil": {
+        "role": "primary",
+        "displayName": "Sun Yellow",
+        "tonalRamp": [
+          "#4a430a",
+          "#7a6e12",
+          "#a89a1c",
+          "#d4c42a",
+          "#fbea5a",
+          "#fcef84",
+          "#fdf6c4",
+          "#fefbe6"
+        ]
+      },
+      "soleil-pale": {
+        "role": "primary",
+        "displayName": "Pale Sun",
+        "tonalRamp": [
+          "#4a430a",
+          "#7a6e12",
+          "#a89a1c",
+          "#d4c42a",
+          "#fbea5a",
+          "#fcef84",
+          "#fdf6c4",
+          "#fefbe6"
+        ]
+      },
+      "papier": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "tonalRamp": [
+          "#3a3935",
+          "#7a776f",
+          "#bdbab1",
+          "#e6e3da",
+          "#f3f1ea",
+          "#f8f7f3",
+          "#fcfbf9",
+          "#fefefe"
+        ]
+      },
+      "encre": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "#0d0d0d",
+          "#161616",
+          "#2a2925",
+          "#3a3935",
+          "#4a4843",
+          "#7a776f",
+          "#bdbab1",
+          "#e6e3da"
+        ]
+      },
+      "encre-2": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "tonalRamp": [
+          "#0d0d0d",
+          "#161616",
+          "#2a2925",
+          "#3a3935",
+          "#4a4843",
+          "#7a776f",
+          "#bdbab1",
+          "#e6e3da"
+        ]
+      },
+      "filet": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "tonalRamp": [
+          "#0d0d0d",
+          "#161616",
+          "#2a2925",
+          "#3a3935",
+          "#4a4843",
+          "#7a776f",
+          "#bdbab1",
+          "#e6e3da"
+        ]
+      },
+      "bleu": {
+        "role": "secondary",
+        "displayName": "Night Blue",
+        "tonalRamp": [
+          "#0e2a63",
+          "#1d4291",
+          "#1c55c4",
+          "#4a7bd6",
+          "#7fa2e6",
+          "#9cbcf5",
+          "#dbe5fa",
+          "#e3ebfb"
+        ]
+      },
+      "bleu-pale": {
+        "role": "secondary",
+        "displayName": "Pale Night Wash",
+        "tonalRamp": [
+          "#0e2a63",
+          "#1d4291",
+          "#1c55c4",
+          "#4a7bd6",
+          "#7fa2e6",
+          "#9cbcf5",
+          "#dbe5fa",
+          "#e3ebfb"
+        ]
+      },
+      "sur-bleu-2": {
+        "role": "secondary",
+        "displayName": "Pale Night",
+        "tonalRamp": [
+          "#0e2a63",
+          "#1d4291",
+          "#1c55c4",
+          "#4a7bd6",
+          "#7fa2e6",
+          "#9cbcf5",
+          "#dbe5fa",
+          "#e3ebfb"
+        ]
+      },
+      "rouge": {
+        "role": "tertiary",
+        "displayName": "Alarm Red",
+        "tonalRamp": [
+          "#5e120f",
+          "#8f1c17",
+          "#b3231d",
+          "#d12a22",
+          "#e0473f",
+          "#ec7f79",
+          "#f6bcb8",
+          "#fbe3e1"
+        ]
+      },
+      "tente-fond": {
+        "role": "neutral",
+        "displayName": "Tent Ground",
+        "tonalRamp": [
+          "#0d0d0d",
+          "#161616",
+          "#2a2925",
+          "#3a3935",
+          "#4a4843",
+          "#7a776f",
+          "#bdbab1",
+          "#e6e3da"
+        ]
+      },
+      "tente-carte": {
+        "role": "neutral",
+        "displayName": "Tent Card",
+        "tonalRamp": [
+          "#0d0d0d",
+          "#161616",
+          "#2a2925",
+          "#3a3935",
+          "#4a4843",
+          "#7a776f",
+          "#bdbab1",
+          "#e6e3da"
+        ]
+      },
+      "tente-soleil-pale": {
+        "role": "primary",
+        "displayName": "Tent Pale Sun",
+        "tonalRamp": [
+          "#4a430a",
+          "#7a6e12",
+          "#a89a1c",
+          "#d4c42a",
+          "#fbea5a",
+          "#fcef84",
+          "#fdf6c4",
+          "#fefbe6"
+        ]
+      },
+      "tente-encre": {
+        "role": "neutral",
+        "displayName": "Tent Ink",
+        "tonalRamp": [
+          "#3a3935",
+          "#7a776f",
+          "#bdbab1",
+          "#e6e3da",
+          "#f3f1ea",
+          "#f8f7f3",
+          "#fcfbf9",
+          "#fefefe"
+        ]
+      },
+      "tente-encre-2": {
+        "role": "neutral",
+        "displayName": "Tent Soft Ink",
+        "tonalRamp": [
+          "#0d0d0d",
+          "#161616",
+          "#2a2925",
+          "#3a3935",
+          "#4a4843",
+          "#7a776f",
+          "#bdbab1",
+          "#e6e3da"
+        ]
+      },
+      "tente-filet": {
+        "role": "neutral",
+        "displayName": "Tent Rule",
+        "tonalRamp": [
+          "#0d0d0d",
+          "#161616",
+          "#2a2925",
+          "#3a3935",
+          "#4a4843",
+          "#7a776f",
+          "#bdbab1",
+          "#e6e3da"
+        ]
+      },
+      "tente-bleu": {
+        "role": "secondary",
+        "displayName": "Tent Night Blue",
+        "tonalRamp": [
+          "#0e2a63",
+          "#1d4291",
+          "#1c55c4",
+          "#4a7bd6",
+          "#7fa2e6",
+          "#9cbcf5",
+          "#dbe5fa",
+          "#e3ebfb"
+        ]
+      },
+      "tente-bleu-texte": {
+        "role": "secondary",
+        "displayName": "Tent Blue Text",
+        "tonalRamp": [
+          "#0e2a63",
+          "#1d4291",
+          "#1c55c4",
+          "#4a7bd6",
+          "#7fa2e6",
+          "#9cbcf5",
+          "#dbe5fa",
+          "#e3ebfb"
+        ]
+      },
+      "tente-rouge": {
+        "role": "tertiary",
+        "displayName": "Tent Alarm Red",
+        "tonalRamp": [
+          "#5e120f",
+          "#8f1c17",
+          "#b3231d",
+          "#d12a22",
+          "#e0473f",
+          "#ec7f79",
+          "#f6bcb8",
+          "#fbe3e1"
+        ]
+      },
+      "pied-fond": {
+        "role": "neutral",
+        "displayName": "Tent Footer Ink",
+        "tonalRamp": [
+          "#0d0d0d",
+          "#161616",
+          "#2a2925",
+          "#3a3935",
+          "#4a4843",
+          "#7a776f",
+          "#bdbab1",
+          "#e6e3da"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The one H1 sentence in the masthead."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles."
+      },
+      "headword": {
+        "displayName": "Headword",
+        "purpose": "Dictionary headwords jour / nuit and explainer terms."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Date of each day entry and of the map glose."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Max temperatures."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, tabular figures."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, links, tags, weather state."
+      },
+      "pronunciation": {
+        "displayName": "Pronunciation",
+        "purpose": "Kilometre spans and hours between CSS slashes."
+      }
+    },
+    "shadows": [
+      {
+        "name": "lift",
+        "value": "0 8px 18px -8px rgba(22, 22, 22, 0.55)",
+        "purpose": "Button hover, with translateY(-2px). Tent: rgba(0,0,0,0.8)."
+      },
+      {
+        "name": "sheet",
+        "value": "0 -8px 24px -10px rgba(22, 22, 22, 0.5)",
+        "purpose": "Fixed bottom bar only."
+      },
+      {
+        "name": "focus-ring",
+        "value": "0 0 0 3px var(--focus)",
+        "purpose": "Input focus; blue in light, yellow in tent."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Single ease-out for every transition and keyframe."
+      },
+      {
+        "name": "unfold",
+        "value": "0.5s clip-path inset(0 0 100% 0) → inset(0); nuit +0.07s",
+        "purpose": "Day entry jour/nuit reveal with height animation."
+      },
+      {
+        "name": "trace",
+        "value": "1.2s stroke-dashoffset",
+        "purpose": "Walker's portion drawn on the map."
+      },
+      {
+        "name": "poser",
+        "value": "0.5s, delay 0.5s + i × 0.06s",
+        "purpose": "Map tags drop in, staggered."
+      },
+      {
+        "name": "bar",
+        "value": "0.45s translate",
+        "purpose": "Bottom bar slides up."
+      },
+      {
+        "name": "reduced",
+        "value": "prefers-reduced-motion: reduce → none",
+        "purpose": "All animation and transition removed."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tiny",
+        "value": "max-width: 359px"
+      },
+      {
+        "name": "nav-wrap",
+        "value": "max-width: 559px"
+      },
+      {
+        "name": "sm",
+        "value": "560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink button for the main action; yellow in tent mode.",
+      "html": "<button class=\"ds-btn\">Voir ma météo</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;font:600 1.0625rem 'Lexend',system-ui,sans-serif;color:var(--sur-bouton,#fefefe);background:var(--bouton,#161616);border:0;border-radius:0.7rem;cursor:pointer;transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s cubic-bezier(.16,1,.3,1)}.ds-btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px -8px rgba(22,22,22,.55)}.ds-btn:active{transform:none;box-shadow:none}.ds-btn:focus-visible{outline:3px solid var(--focus,#1c55c4);outline-offset:3px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Retry action in error states.",
+      "html": "<button class=\"ds-btn-sec\">Réessayer</button>",
+      "css": ".ds-btn-sec{min-height:52px;padding:0 22px;font:600 1.0625rem 'Lexend',system-ui,sans-serif;color:var(--encre,#161616);background:var(--soleil-pale,#fdf6c4);border:2px solid var(--encre,#161616);border-radius:0.7rem;cursor:pointer;transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s}.ds-btn-sec:hover{transform:translateY(-2px);box-shadow:0 8px 18px -8px rgba(22,22,22,.55)}.ds-btn-sec:focus-visible{outline:3px solid var(--focus,#1c55c4);outline-offset:3px}"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labelled number/date field with 2px ink stroke.",
+      "html": "<label class=\"ds-champ\"><span>Km actuel</span><input type=\"number\" value=\"1320\"></label>",
+      "css": ".ds-champ{display:grid;gap:6px;font-family:'Lexend',system-ui,sans-serif;color:var(--encre,#161616)}.ds-champ span{font-size:.875rem;font-weight:600}.ds-champ input{min-height:50px;padding:0 12px;font:500 1.0625rem 'Lexend',system-ui,sans-serif;color:var(--encre,#161616);background:var(--carte,#fefefe);border:2px solid var(--encre,#161616);border-radius:.5rem;caret-color:var(--bleu-texte,#1c55c4);transition:box-shadow .2s,background-color .2s}.ds-champ input:hover{background:var(--soleil-pale,#fdf6c4)}.ds-champ input:focus{outline:none;box-shadow:0 0 0 3px var(--focus,#1c55c4)}"
+    },
+    {
+      "name": "Masthead Nav",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Text links with a sliding 2px underline for hover and current page.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Météo</a><a href=\"#\">Carte</a><a href=\"#\">Comment ça marche</a></nav>",
+      "css": ".ds-nav{display:flex;gap:18px;padding:0 12px;background:#fbea5a;font:500 .9375rem 'Lexend',system-ui,sans-serif}.ds-nav a{display:inline-flex;align-items:center;min-height:44px;color:#161616;text-decoration:underline 2px transparent;text-underline-offset:.35em;transition:text-decoration-color .25s cubic-bezier(.16,1,.3,1),text-underline-offset .35s cubic-bezier(.16,1,.3,1)}.ds-nav a:hover,.ds-nav a[aria-current=page]{text-decoration-color:currentColor;text-underline-offset:.22em}.ds-nav a[aria-current=page]{font-weight:600}.ds-nav a:focus-visible{outline:3px solid #1c55c4;outline-offset:3px;border-radius:4px}"
+    },
+    {
+      "name": "Alert Chip",
+      "kind": "chip",
+      "refersTo": "chip-alerte-moyen",
+      "description": "Ink-ringed alert label; red fill for strong alerts.",
+      "html": "<span class=\"ds-puce\">Neige la nuit</span> <span class=\"ds-puce ds-puce-fort\">Orage</span>",
+      "css": ".ds-puce{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border:2px solid var(--encre,#161616);border-radius:.35rem;background:var(--soleil-pale,#fdf6c4);color:var(--encre,#161616);font:600 .8125rem/1.3 'Lexend',system-ui,sans-serif}.ds-puce-fort{background:#d12a22;border-color:#d12a22;color:#fefefe}"
+    },
+    {
+      "name": "Day Entry",
+      "kind": "card",
+      "refersTo": "card-entry",
+      "description": "Dictionary entry for one day; open state shows jour/nuit halves split by an ink rule.",
+      "html": "<article class=\"ds-jour\"><div class=\"ds-jour-tete\"><span class=\"ds-pastille\"></span><span><strong class=\"ds-date\">Mardi 8 déc.</strong><br><span class=\"ds-pr\">km 0 → 25</span></span><span class=\"ds-max\">7°</span></div><div class=\"ds-detail\"><section class=\"ds-p ds-p-jour\"><b class=\"ds-v\">jour</b> <span class=\"ds-pr\">km 0</span></section><section class=\"ds-p ds-p-nuit\"><b class=\"ds-v\">nuit</b> <span class=\"ds-pr\">km 25</span></section></div></article>",
+      "css": ".ds-jour{background:var(--carte,#fefefe);color:var(--encre,#161616);border:2px solid var(--encre,#161616);border-radius:.7rem;overflow:hidden;font-family:'Lexend',system-ui,sans-serif}.ds-jour-tete{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:14px 12px;transition:background-color .2s}.ds-jour-tete:hover{background:var(--soleil-pale,#fdf6c4)}.ds-pastille{width:48px;height:48px;border-radius:50%;background:#fbea5a;border:2px solid var(--encre,#161616)}.ds-date,.ds-max,.ds-v{font-family:var(--affiche, 'Caprasimo', Georgia, serif);font-weight:400}.ds-date{font-size:1.25rem}.ds-max{font-size:2rem;line-height:1}.ds-v{font-size:1.5rem}.ds-pr{font-size:.8125rem;color:var(--encre-2,#4a4843)}.ds-pr::before,.ds-pr::after{content:'/'}.ds-detail{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--encre,#161616)}.ds-p{padding:14px 12px}.ds-p-jour{background:var(--soleil-pale,#fdf6c4)}.ds-p-nuit{background:var(--bleu,#1c55c4);color:#fefefe;border-left:2px solid var(--encre,#161616)}.ds-p-nuit .ds-pr{color:#dbe5fa}"
+    },
+    {
+      "name": "Map Tag",
+      "kind": "custom",
+      "refersTo": "tag-map",
+      "description": "Ink-ringed bivouac label on the trail; pressed inverts to ink.",
+      "html": "<button class=\"ds-tag\" aria-pressed=\"false\"><b>J1</b> <span>−2°</span></button> <button class=\"ds-tag\" aria-pressed=\"true\"><b>J2</b> <span>1°</span></button>",
+      "css": ".ds-tag{display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:.4em .55em;font:600 .875rem/1 'Lexend',system-ui,sans-serif;color:var(--encre,#161616);background:var(--carte,#fefefe);border:2px solid var(--encre,#161616);border-radius:.35rem;cursor:pointer;transition:transform .35s cubic-bezier(.16,1,.3,1),background-color .2s,color .2s}.ds-tag b{font-family:var(--affiche, 'Caprasimo', Georgia, serif);font-weight:400;font-size:.9375rem}.ds-tag span{color:var(--bleu-texte,#1c55c4)}.ds-tag:hover{transform:translateY(-3px) rotate(-1.5deg)}.ds-tag[aria-pressed=true]{background:var(--encre,#161616);color:var(--papier,#fefefe)}.ds-tag[aria-pressed=true] span{color:inherit}"
+    },
+    {
+      "name": "Dotted Link",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Blue dotted underline marking tappable inline text.",
+      "html": "<a class=\"ds-lien\" href=\"#\">Sur la carte</a>",
+      "css": ".ds-lien{font:600 .875rem 'Lexend',system-ui,sans-serif;color:var(--encre,#161616);text-decoration:none;background:radial-gradient(circle,var(--bleu-texte,#1c55c4) 40%,transparent 46%) 0 100%/.32em .16em repeat-x;padding-bottom:.2em}.ds-lien:focus-visible{outline:3px solid var(--focus,#1c55c4);outline-offset:3px;border-radius:4px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Sunlit Trail Dictionary",
+    "overview": "A walker's notebook printed on white paper under a sun-yellow masthead, where every day of the trail is a dictionary entry: the date is the headword, the kilometre span is its /pronunciation/, the weather is the definition. The world comes from the Otterly gallery demo the user pinned (sun yellow, ink, paper, Caprasimo with Lexend, 2px ink strokes, blue dotted underline, labeled tags with leader lines), adapted to an Operate tool: no illustration, no marketing sections, just entries to read at a glance on a phone in full sun or under a tent at night.\n\nDensity is moderate and mobile-first: a single 600px column, cards stacked 14px apart, large Caprasimo numerals for temperatures, 44 to 52px touch targets on the main controls. Surfaces are flat and outlined; depth comes from ink strokes and colour blocks, never from layered shadows. Motion is short and soft (one ease-out curve), and everything stops under `prefers-reduced-motion`.\n\nTwo themes follow `prefers-color-scheme`. Light is \"carnet\": yellow masthead, white paper, near-black ink. Dark is \"tente\": ink everywhere, and sun yellow survives only as the accent (masthead rule, day badge rings, jour headwords, buttons, focus ring).",
+    "keyCharacteristics": [
+      "Sun-yellow masthead closed by a 3px ink rule; white paper below.",
+      "Every container, field and tag drawn with a 2px ink stroke; modest radii (0.35 to 0.7rem).",
+      "Dictionary-entry typography: Caprasimo headword + Lexend /pronunciation/ between slashes.",
+      "Blue means night, and a blue dotted underline marks what can be tapped.",
+      "Red is reserved for danger (strong alerts, errors) and the wordmark's period.",
+      "Day and night read side by side: jour on pale yellow, nuit on blue, two halves split by an ink rule."
+    ],
+    "rules": [
+      {
+        "name": "The Three Materials Rule",
+        "body": "Sun, ink, paper carry every screen. Blue and red each have one job; neither becomes decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Blue Is Night Or Touch Rule",
+        "body": "Blue appears only for night data (panel, minimum, trail portion) and for the dotted underline of interactive text. The one sanctioned extra is the dotted underline on the key phrase of a page's H1.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sun Survives The Tent Rule",
+        "body": "In dark mode the yellow band disappears, but sun yellow stays as the single accent: masthead rule, day badge ring and icon, jour headword and icon, buttons, focus ring, dotted underline on blue and ink grounds.",
+        "section": "colors"
+      },
+      {
+        "name": "The Headword Rule",
+        "body": "An entry is a Caprasimo headword followed by a Lexend pronunciation between slashes (`/km 25 → 50/`, `/8 h → 18 h/`), optionally a grammatical tag in italics (`n.f.`). The slashes come from CSS, never typed in the copy.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Display Weight Rule",
+        "body": "Caprasimo is set at 400 only and never for running text or labels.",
+        "section": "typography"
+      },
+      {
+        "name": "The Stroke Not Shadow Rule",
+        "body": "A surface earns its edge from a 2px ink line. Shadows appear only on hover lift and on the floating bar.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** draw every container, field, chip and tag with a 2px ink stroke (`--trait`).",
+      "**Do** write entries as headword in Caprasimo + /pronunciation/ in Lexend, slashes added by CSS.",
+      "**Do** mark tappable inline text with the blue dotted underline (`radial-gradient` dots, 0.32em by 0.16em); switch the dots to sun yellow on blue or ink grounds.",
+      "**Do** keep night data blue and day data on pale yellow, side by side.",
+      "**Do** use dashed strokes for \"not yet forecast\" or loading states, and say so in words.",
+      "**Do** keep sun yellow as the one accent in tent mode.",
+      "**Do** use the house SVG icons (24px grid, 2px round stroke, `currentColor`) with a text equivalent."
+    ],
+    "donts": [
+      "**Don't** use sky gradients or a single giant temperature hero; the product reads by day entries.",
+      "**Don't** use red for anything but danger and the wordmark period.",
+      "**Don't** add drop shadows to cards or tags; shadows are for hover lift and the bottom bar only.",
+      "**Don't** set Caprasimo in a weight other than 400 or for body copy.",
+      "**Don't** reuse the Hexatrek logo or identity; the site is unofficial.",
+      "**Don't** nest boxes inside an open entry; the jour/nuit halves bleed to the card edge."
+    ]
+  }
+}

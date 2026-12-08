@@ -1,115 +1,93 @@
 // Formulaire, calcul des étapes et affichage des cartes jour par jour.
 (function () {
-  const NB_JOURS = 10; // Open-Meteo prévoit environ 15 jours ; au-delà, les cartes affichent ⏳.
-  const CLE_STOCKAGE = "hexatrek-meteo:saisie";
+  const { NB_JOURS, calculerEtapes, formatKm, dateLongue, dateCourte, lireDate, dateDuJour, deg, ico } = HEXA;
 
-  const form = document.getElementById("form");
-  const champDate = document.getElementById("date");
-  const champKm = document.getElementById("km");
-  const champRythme = document.getElementById("rythme");
-  const erreur = document.getElementById("erreur");
-  const liste = document.getElementById("jours");
-  const resume = document.getElementById("resume");
+  const $ = (id) => document.getElementById(id);
+  const form = $("form");
+  const champDate = $("date");
+  const champKm = $("km");
+  const champRythme = $("rythme");
+  const bouton = $("valider");
+  const erreur = $("erreur");
+  const liste = $("jours");
+  const resume = $("resume");
+  const titre = $("titre-jours");
+  const barre = $("barre");
 
   champKm.max = HEXA.KM_TOTAL;
-  document.getElementById("km-total").textContent = formatKm(HEXA.KM_TOTAL);
+  $("km-total").textContent = formatKm(HEXA.KM_TOTAL);
 
-  // ---------- Calcul des étapes (fonction pure, sans DOM) ----------
-  // Jour i : départ au km (kmActuel + i × rythme), arrivée au km suivant.
-  // Prévision "jour" au km de départ, prévision "nuit" au km d'arrivée.
-  function calculerEtapes({ dateDepart, kmActuel, kmParJour, nbJours, kmTotal }) {
-    const etapes = [];
-    for (let i = 0; i < nbJours; i++) {
-      const kmDepart = kmActuel + i * kmParJour;
-      if (kmDepart >= kmTotal) break;
-      const kmArrivee = Math.min(kmTotal, kmDepart + kmParJour);
-      const date = new Date(dateDepart);
-      date.setDate(date.getDate() + i);
-      etapes.push({ numero: i + 1, date, kmDepart, kmArrivee, fin: kmArrivee >= kmTotal });
-    }
-    return etapes;
-  }
-
-  // ---------- Formatage ----------
-  function formatKm(km) {
-    return km.toLocaleString("fr-FR", { maximumFractionDigits: 1 });
-  }
-  function formatDate(d) {
-    const s = d.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" });
-    return s.charAt(0).toUpperCase() + s.slice(1);
-  }
-  function lireDate(valeur) {
-    const [a, m, j] = valeur.split("-").map(Number);
-    return new Date(a, m - 1, j);
-  }
-  function dateDuJour() {
-    const d = new Date();
-    const p = (n) => String(n).padStart(2, "0");
-    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
-  }
-
-  // ---------- Affichage ----------
   function lienCarte(point) {
     const lat = point.lat.toFixed(5), lon = point.lon.toFixed(5);
     return `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=13/${lat}/${lon}`;
   }
 
+  // ---------- Affichage ----------
   function htmlPeriode(periode, km, point, prev) {
-    const titre = periode === "jour" ? "Jour · départ" : "Nuit · bivouac";
-    const sansDonnees = { icone: "⏳", texte: "Prévision pas encore disponible" };
-    const { icone, texte } = prev ? HEXA.decrireCode(prev.code, periode) : sansDonnees;
+    const estJour = periode === "jour";
+    const { icone, texte } = prev
+      ? HEXA.decrireCode(prev.code, periode)
+      : { icone: "attente", texte: "Pas encore prévu" };
     const infos = prev
-      ? `<li><span>${periode === "jour" ? "Max" : "Min"}</span> ${prev.temp}°C</li>
-         <li><span>Alt.</span> ${point.ele.toLocaleString("fr-FR")} m</li>
-         <li><span>Vent</span> ${prev.vent} km/h</li>
-         <li><span>Pluie</span> ${prev.pluie.toLocaleString("fr-FR")} mm</li>`
-      : `<li><span>Alt.</span> ${point.ele.toLocaleString("fr-FR")} m</li>`;
+      ? `<li>${ico("montagne")}<span>${point.ele.toLocaleString("fr-FR")} m</span></li>
+         <li>${ico("vent")}<span>${prev.vent} km/h</span></li>
+         <li>${ico("goutte")}<span>${prev.pluie.toLocaleString("fr-FR")} mm</span></li>`
+      : `<li>${ico("montagne")}<span>${point.ele.toLocaleString("fr-FR")} m</span></li>`;
     return `
       <section class="periode periode-${periode}">
-        <div class="periode-icone" aria-hidden="true">${icone}</div>
-        <div class="periode-corps">
-          <h3>${titre} <span>km ${formatKm(km)}</span></h3>
-          <p class="periode-texte">${texte}</p>
-          <ul class="periode-infos">${infos}</ul>
-          <a class="periode-lieu" href="${lienCarte(point)}" target="_blank" rel="noopener">Voir sur la carte ↗</a>
+        <h3><span class="vedette">${estJour ? "jour" : "nuit"}</span> <span class="prononce">km ${formatKm(km)}</span></h3>
+        <div class="periode-meteo">
+          ${ico(icone, "ico ico-periode")}
+          <span class="periode-temp">${prev ? deg(prev.temp) : "–"}<small>${prev ? (estJour ? "max" : "min") : ""}</small></span>
         </div>
+        <p class="periode-texte">${texte}</p>
+        <ul class="periode-infos">${infos}</ul>
+        <a class="lien" href="${lienCarte(point)}" target="_blank" rel="noopener">Sur la carte ${ico("carte")}</a>
       </section>`;
   }
 
   function htmlJour(etape, jour, nuit) {
-    const { icone, texte } = jour.prev
+    const dispo = Boolean(jour.prev);
+    const { icone, texte } = dispo
       ? HEXA.decrireCode(jour.prev.code, "jour")
-      : { icone: "⏳", texte: "Pas encore disponible" };
-    const t = (p) => (p ? `${p.temp}°` : "–");
+      : { icone: "attente", texte: "Pas encore prévu" };
+    const alertes = HEXA.alertes(jour.prev, nuit.prev)
+      .map((a) => `<span class="puce puce-${a.niveau}">${ico(a.icone)}${a.texte}</span>`)
+      .join("");
     return `
-      <details class="jour"${etape.numero === 1 ? " open" : ""}>
+      <details class="jour${dispo ? "" : " jour-attente"}"${etape.numero === 1 ? " open" : ""}>
         <summary>
-          <div class="jour-date">
-            <strong>${formatDate(etape.date)}</strong>
-            <small>Jour ${etape.numero}</small>
-          </div>
-          <div class="jour-icone" aria-hidden="true">${icone}</div>
-          <div class="jour-milieu">
+          <span class="jour-pastille">${ico(icone, "ico ico-jour")}</span>
+          <span class="jour-milieu">
+            <strong class="jour-date">${dateLongue(etape.date)}</strong>
             <span class="jour-km">km ${formatKm(etape.kmDepart)} → ${formatKm(etape.kmArrivee)}</span>
             <span class="jour-texte">${texte}</span>
-          </div>
-          <div class="jour-temps">
-            <span class="t-jour" title="Max en journée, au départ">${t(jour.prev)}</span>
-            <span class="t-nuit" title="Min la nuit, au bivouac">${t(nuit.prev)}</span>
-          </div>
+            ${alertes ? `<span class="jour-puces">${alertes}</span>` : ""}
+          </span>
+          <span class="jour-temps">
+            <span class="t-max"><span class="vh">Max jour </span>${dispo ? deg(jour.prev.temp) : "–"}</span>
+            <span class="t-min">${ico("lune")}<span class="vh">Min nuit </span>${nuit.prev ? deg(nuit.prev.temp) : "–"}</span>
+          </span>
+          ${ico("chevron", "ico jour-chevron")}
         </summary>
         <div class="jour-detail">
           ${htmlPeriode("jour", etape.kmDepart, jour.point, jour.prev)}
           ${htmlPeriode("nuit", etape.kmArrivee, nuit.point, nuit.prev)}
-          ${etape.fin ? '<p class="arrivee">🏁 Arrivée à Hendaye !</p>' : ""}
         </div>
+        ${etape.fin ? `<p class="arrivee">${ico("marque")}Arrivée à Hendaye au km ${formatKm(etape.kmArrivee)}</p>` : ""}
       </details>`;
+  }
+
+  function htmlChargement(n) {
+    return Array.from({ length: n }, () => '<div class="jour jour-fantome" aria-hidden="true"><span></span><span></span><span></span></div>').join("");
   }
 
   async function afficher(saisie) {
     const etapes = calculerEtapes({ ...saisie, nbJours: NB_JOURS, kmTotal: HEXA.KM_TOTAL });
     liste.setAttribute("aria-busy", "true");
-    liste.innerHTML = '<p class="chargement">Chargement des prévisions…</p>';
+    liste.innerHTML = htmlChargement(Math.min(3, etapes.length));
+    bouton.disabled = true;
+    bouton.textContent = "Chargement…";
 
     // Deux demandes par jour : "jour" au km de départ, "nuit" au km d'arrivée.
     const demandes = etapes.flatMap((e) => [
@@ -117,72 +95,88 @@
       { point: HEXA.pointAuKm(e.kmArrivee), date: e.date, periode: "nuit" },
     ]);
 
-    let previsions;
-    try {
-      previsions = await HEXA.getPrevisions(demandes);
-    } catch (err) {
-      liste.innerHTML = `<p class="chargement">Impossible de récupérer la météo (${err.message}). Vérifie ta connexion et réessaie.</p>`;
-      liste.removeAttribute("aria-busy");
-      return;
-    }
-
-    const cartes = etapes.map((e, i) => {
-      const dj = demandes[2 * i], dn = demandes[2 * i + 1];
-      return htmlJour(
-        e,
-        { point: dj.point, prev: previsions[2 * i] },
-        { point: dn.point, prev: previsions[2 * i + 1] }
-      );
-    });
-
     const dernier = etapes[etapes.length - 1];
-    resume.textContent =
-      `${etapes.length} jour${etapes.length > 1 ? "s" : ""} · ` +
-      `km ${formatKm(saisie.kmActuel)} → ${formatKm(dernier.kmArrivee)} ` +
-      `à ${formatKm(saisie.kmParJour)} km/jour`;
-    liste.innerHTML = cartes.join("");
-    liste.removeAttribute("aria-busy");
+    titre.textContent = etapes.length > 1 ? `Tes ${etapes.length} prochains jours` : "Ta dernière étape";
+    resume.textContent = `km ${formatKm(saisie.kmActuel)} → ${formatKm(dernier.kmArrivee)}, à ${formatKm(saisie.kmParJour)} km par jour`;
+    majBarre(saisie);
+
+    try {
+      const previsions = await HEXA.getPrevisions(demandes);
+      liste.innerHTML = etapes
+        .map((e, i) =>
+          htmlJour(
+            e,
+            { point: demandes[2 * i].point, prev: previsions[2 * i] },
+            { point: demandes[2 * i + 1].point, prev: previsions[2 * i + 1] }
+          )
+        )
+        .join("");
+    } catch (err) {
+      liste.innerHTML = `
+        <div class="etat-erreur">
+          ${ico("nuage", "ico ico-etat")}
+          <p><strong>La météo n'a pas pu être chargée.</strong> Vérifie ta connexion, puis réessaie.</p>
+          <button type="button" class="bouton bouton-secondaire" id="reessayer">Réessayer</button>
+        </div>`;
+      $("reessayer").addEventListener("click", () => afficher(saisie));
+    } finally {
+      liste.removeAttribute("aria-busy");
+      bouton.disabled = false;
+      bouton.textContent = "Voir ma météo";
+    }
   }
+
+  // ---------- Barre basse : rappel de la position, retour au formulaire ----------
+  function majBarre(saisie) {
+    $("barre-position").textContent = `Km ${formatKm(saisie.kmActuel)}, dès le ${dateCourte(saisie.dateDepart).toLowerCase()}`;
+    $("barre-rythme").textContent = `${formatKm(saisie.kmParJour)} km par jour`;
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => {
+      const visible = !e.isIntersecting && liste.children.length > 0;
+      barre.hidden = false;
+      barre.classList.toggle("barre-visible", visible);
+      barre.inert = !visible;
+    }).observe(form);
+  }
+  $("barre-modifier").addEventListener("click", () => {
+    form.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    champKm.focus({ preventScroll: true });
+  });
 
   // ---------- Formulaire ----------
   function lireSaisie() {
     const kmActuel = parseFloat(champKm.value.replace(",", "."));
     const kmParJour = parseFloat(champRythme.value.replace(",", "."));
-    if (!champDate.value) return { erreur: "Indique une date de départ." };
+    if (!champDate.value) return { erreur: "Indique ta date de départ.", champ: champDate };
     if (!(kmActuel >= 0) || kmActuel >= HEXA.KM_TOTAL)
-      return { erreur: `Le kilomètre doit être compris entre 0 et ${formatKm(HEXA.KM_TOTAL - 1)}.` };
+      return { erreur: `Ton kilomètre doit être entre 0 et ${formatKm(Math.floor(HEXA.KM_TOTAL))}.`, champ: champKm };
     if (!(kmParJour > 0) || kmParJour > 80)
-      return { erreur: "Le rythme doit être compris entre 1 et 80 km par jour." };
+      return { erreur: "Ton rythme doit être entre 1 et 80 km par jour.", champ: champRythme };
     return { dateDepart: lireDate(champDate.value), kmActuel, kmParJour };
   }
 
   function sauver() {
-    try {
-      localStorage.setItem(
-        CLE_STOCKAGE,
-        JSON.stringify({ date: champDate.value, km: champKm.value, rythme: champRythme.value })
-      );
-    } catch (_) {}
+    HEXA.ecrireSaisieBrute({ date: champDate.value, km: champKm.value, rythme: champRythme.value });
   }
   function restaurer() {
-    try {
-      const s = JSON.parse(localStorage.getItem(CLE_STOCKAGE) || "null");
-      if (s) {
-        champDate.value = s.date || "";
-        champKm.value = s.km || "";
-        champRythme.value = s.rythme || "";
-        return true;
-      }
-    } catch (_) {}
-    return false;
+    const s = HEXA.lireSaisieBrute();
+    if (!s) return false;
+    champDate.value = s.date || "";
+    champKm.value = s.km || "";
+    champRythme.value = s.rythme || "";
+    return true;
   }
-
+  
   form.addEventListener("submit", (ev) => {
     ev.preventDefault();
+    [champDate, champKm, champRythme].forEach((c) => c.removeAttribute("aria-invalid"));
     const saisie = lireSaisie();
     if (saisie.erreur) {
       erreur.textContent = saisie.erreur;
       erreur.hidden = false;
+      saisie.champ.setAttribute("aria-invalid", "true");
+      saisie.champ.focus();
       return;
     }
     erreur.hidden = true;
@@ -198,6 +192,4 @@
   }
   form.requestSubmit();
 
-  // Exposé pour tests dans la console.
-  HEXA.calculerEtapes = calculerEtapes;
 })();
