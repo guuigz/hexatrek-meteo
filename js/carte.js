@@ -195,7 +195,7 @@
       <p class="glose-tete"><strong class="jour-date">${dateLongue(e.date)}</strong> <span class="prononce">km ${formatKm(e.kmDepart)} → ${formatKm(e.kmArrivee)}</span></p>
       ${p === null ? '<p class="glose-ligne">Chargement de la météo…</p>' : htmlLigne("jour", jour) + htmlLigne("nuit", nuit)}
       ${alertes ? `<p class="jour-puces">${alertes}</p>` : ""}
-      <a class="lien" href="./">Voir le détail ${ico("carte")}</a>`;
+      <a class="lien" href="index.html">Voir le détail ${ico("carte")}</a>`;
     etat.boutons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === etat.choisi)));
   }
 
